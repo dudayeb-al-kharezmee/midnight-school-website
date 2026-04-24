@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Midnight School — Turning Midnight Dreams into Reality</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<style>
+/* ============================================================
+   MIDNIGHT SCHOOL — STYLES
+   To change colors, edit the :root variables below
+   ============================================================ */
+:root {
+  --bg:        #FDFAF5;
+  --bg2:       #F5EFE4;
+  --bg3:       #EDE4D4;
+  --black:     #1A1A1A;
+  --gold:      #C9933A;
+  --gold-lt:   #E8B85A;
+  --gold-pale: #F7EDD8;
+  --brown:     #6B5E4E;
+  --white:     #FFFFFF;
+  --card:      #FFFCF7;
+  --border:    #E8DDD0;
+  --shadow:    rgba(26,26,26,0.08);
+  --shadow2:   rgba(201,147,58,0.15);
+  --radius:    16px;
+  --radius-sm: 10px;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--black);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Playfair Display',serif}
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(253,250,245,0.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.nav-logo-icon{width:38px;height:38px;background:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--black)}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-link{padding:8px 14px;border-radius:8px;cursor:pointer;font-size:0.88rem;font-weight:500;color:var(--brown);transition:var(--transition);border:none;background:none;font-family:'DM Sans',sans-serif}
+.nav-link:hover{color:var(--black);background:var(--bg2)}
+.nav-link.active{color:var(--gold);font-weight:600}
+.nav-cta{padding:9px 20px;border-radius:8px;background:var(--black);color:var(--white);font-size:0.88rem;font-weight:600;cursor:pointer;border:none;transition:var(--transition);font-family:'DM Sans',sans-serif}
+.nav-cta:hover{background:var(--gold);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{width:24px;height:2px;background:var(--black);border-radius:2px}
+.mobile-menu{display:none;position:fixed;top:70px;left:0;right:0;z-index:999;background:var(--bg);border-bottom:1px solid var(--border);padding:16px 5% 24px;flex-direction:column;gap:4px}
+.mobile-menu.open{display:flex}
+.mobile-link{padding:12px 16px;border-radius:8px;cursor:pointer;font-size:0.95rem;font-weight:500;color:var(--brown);border:none;background:none;text-align:left;transition:var(--transition);font-family:'DM Sans',sans-serif}
+.mobile-link:hover,.mobile-link.active{color:var(--gold);background:var(--gold-pale)}
+@media(max-width:768px){.nav-links{display:none}.hamburger{display:flex}}
+/* PAGE */
+.page{padding-top:70px;min-height:100vh}
+/* HERO */
+.hero{min-height:calc(100vh - 70px);display:flex;align-items:center;padding:80px 5% 60px;position:relative;overflow:hidden;background:var(--bg)}
+.hero-bg-c{position:absolute;border-radius:50%;pointer-events:none}
+.hero-bg-c1{width:600px;height:600px;background:radial-gradient(circle,rgba(201,147,58,0.08) 0%,transparent 70%);top:-100px;right:-100px}
+.hero-bg-c2{width:400px;height:400px;background:radial-gradient(circle,rgba(201,147,58,0.05) 0%,transparent 70%);bottom:-80px;left:-80px}
+.hero-content{max-width:680px;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold-pale);border:1px solid var(--border);border-radius:50px;padding:6px 16px;margin-bottom:24px;font-size:0.82rem;font-weight:500;color:var(--gold)}
+.hero-h1{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;line-height:1.15;color:var(--black);margin-bottom:20px}
+.hero-h1 em{color:var(--gold);font-style:italic}
+.hero-sub{font-size:1.1rem;color:var(--brown);margin-bottom:36px;max-width:540px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-float{position:absolute;right:5%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px}
+.hero-float-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;box-shadow:0 4px 20px var(--shadow);min-width:200px}
+.hero-float-card .number{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--gold)}
+.hero-float-card .label{font-size:0.82rem;color:var(--brown);margin-top:2px}
+@media(max-width:900px){.hero-float{display:none}}
+/* BUTTONS */
+.btn-primary{padding:14px 28px;background:var(--black);color:var(--white);border:none;border-radius:var(--radius-sm);font-size:0.95rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px var(--shadow2)}
+.btn-secondary{padding:14px 28px;background:transparent;color:var(--black);border:2px solid var(--border);border-radius:var(--radius-sm);font-size:0.95rem;font-weight:600;cursor:pointer;transition:var(--transition);font-family:'DM Sans',sans-serif}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+.btn-sm{padding:9px 18px;font-size:0.84rem;font-weight:600;border-radius:8px;cursor:pointer;transition:var(--transition);border:2px solid var(--black);background:transparent;color:var(--black);font-family:'DM Sans',sans-serif}
+.btn-sm:hover{background:var(--black);color:var(--white)}
+.btn-gold{padding:14px 28px;background:var(--gold);color:var(--black);border:none;border-radius:var(--radius-sm);font-size:0.95rem;font-weight:700;cursor:pointer;transition:var(--transition);font-family:'DM Sans',sans-serif}
+.btn-gold:hover{background:var(--gold-lt);transform:translateY(-2px)}
+.btn-submit{width:100%;padding:14px;background:var(--black);color:var(--white);border:none;border-radius:var(--radius-sm);font-size:0.95rem;font-weight:600;cursor:pointer;transition:var(--transition);margin-top:8px;font-family:'DM Sans',sans-serif}
+.btn-submit:hover{background:var(--gold)}
+/* SECTIONS */
+.section{padding:80px 5%}
+.section-alt{background:var(--bg2)}
+.section-label{font-size:0.78rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;line-height:1.25;margin-bottom:16px}
+.section-sub{font-size:1rem;color:var(--brown);max-width:560px;line-height:1.7}
+.section-sub.center{text-align:center;margin:0 auto}
+.text-center{text-align:center}
+.mb-8{margin-bottom:8px}.mb-16{margin-bottom:16px}.mb-24{margin-bottom:24px}.mb-48{margin-bottom:48px}
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.stat-cell{background:var(--white);padding:32px 24px;text-align:center}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:800;color:var(--gold);line-height:1}
+.stat-label{font-size:0.85rem;color:var(--brown);margin-top:6px}
+@media(max-width:600px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;transition:var(--transition)}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px var(--shadow);border-color:var(--gold)}
+.feature-icon{font-size:2rem;margin-bottom:14px}
+.feature-title{font-size:1rem;font-weight:600;margin-bottom:8px}
+.feature-desc{font-size:0.88rem;color:var(--brown);line-height:1.6}
+@media(max-width:768px){.features-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.features-grid{grid-template-columns:1fr}}
+/* COURSES */
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.course-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:var(--transition)}
+.course-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px var(--shadow2)}
+.course-card-top{padding:32px 28px 24px}
+.course-badge{display:inline-block;font-size:0.72rem;font-weight:600;background:var(--gold-pale);color:var(--gold);padding:4px 12px;border-radius:50px;margin-bottom:16px}
+.course-icon{font-size:2.4rem;margin-bottom:12px}
+.course-title{font-size:1.3rem;font-weight:700;margin-bottom:12px}
+.course-desc{font-size:0.88rem;color:var(--brown);line-height:1.65;margin-bottom:20px}
+.course-features{list-style:none;margin-bottom:20px}
+.course-features li{font-size:0.85rem;color:var(--brown);padding:5px 0;display:flex;align-items:center;gap:8px}
+.course-features li::before{content:'✓';color:var(--gold);font-weight:700}
+.course-card-bottom{border-top:1px solid var(--border);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;background:var(--bg2)}
+.course-fee{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700}
+.course-fee span{font-size:0.78rem;color:var(--brown);font-family:'DM Sans',sans-serif;font-weight:400;display:block}
+@media(max-width:900px){.courses-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}}
+/* PACKAGES */
+.packages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pack-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:28px 22px;transition:var(--transition);position:relative;overflow:hidden}
+.pack-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px var(--shadow)}
+.pack-card.selected-pack{border-color:var(--gold)!important;box-shadow:0 0 0 3px rgba(201,147,58,0.2)}
+.pack-card.highlighted{border-color:var(--gold);background:var(--black);color:var(--white)}
+.pack-card.highlighted .pack-desc,.pack-card.highlighted .pack-feature{color:#BBA88A}
+.pack-card.highlighted .pack-price{color:var(--gold-lt)}
+.pack-card.highlighted .pack-tests,.pack-card.highlighted .pack-per{color:#BBA88A}
+.pack-badge{position:absolute;top:16px;right:-24px;background:var(--gold);color:var(--white);font-size:0.7rem;font-weight:700;padding:4px 32px;transform:rotate(35deg);letter-spacing:1px}
+.pack-icon{font-size:2rem;margin-bottom:12px}
+.pack-name{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:4px}
+.pack-tests{font-size:0.82rem;color:var(--brown);margin-bottom:16px;font-weight:500}
+.pack-price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:800;color:var(--gold);margin-bottom:4px}
+.pack-per{font-size:0.78rem;color:var(--brown);margin-bottom:16px}
+.pack-desc{font-size:0.8rem;color:var(--brown);margin-bottom:16px;line-height:1.5;font-style:italic}
+.pack-features{list-style:none;margin-bottom:20px}
+.pack-feature{font-size:0.82rem;color:var(--brown);padding:4px 0;display:flex;align-items:center;gap:6px}
+.pack-feature::before{content:'✦';color:var(--gold);font-size:0.6rem}
+.btn-pack{width:100%;padding:11px;border-radius:8px;font-size:0.88rem;font-weight:600;cursor:pointer;transition:var(--transition);border:2px solid var(--black);background:transparent;color:var(--black);font-family:'DM Sans',sans-serif}
+.btn-pack:hover{background:var(--black);color:var(--white)}
+.pack-card.highlighted .btn-pack{border-color:var(--gold);background:var(--gold);color:var(--black)}
+.pack-card.highlighted .btn-pack:hover{background:var(--gold-lt)}
+@media(max-width:900px){.packages-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.packages-grid{grid-template-columns:1fr}}
+/* BOOKING FORM */
+.booking-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.booking-info h3{font-size:1.5rem;margin-bottom:16px}
+.booking-info p{color:var(--brown);font-size:0.92rem;line-height:1.7;margin-bottom:24px}
+.schedule-link{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;background:var(--black);color:var(--white);border-radius:var(--radius-sm);font-size:0.88rem;font-weight:600;text-decoration:none;transition:var(--transition);cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+.schedule-link:hover{background:var(--gold)}
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+.form-label{font-size:0.82rem;font-weight:600;color:var(--black)}
+.form-input,.form-select,.form-textarea{padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:0.9rem;background:var(--white);color:var(--black);transition:var(--transition);font-family:'DM Sans',sans-serif;outline:none}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,147,58,0.1)}
+.form-textarea{resize:vertical;min-height:100px}
+.form-file-label{padding:16px;border:2px dashed var(--border);border-radius:var(--radius-sm);text-align:center;cursor:pointer;color:var(--brown);font-size:0.88rem;transition:var(--transition);display:block}
+.form-file-label:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+.success-msg{background:#F0FAF0;border:1px solid #B8DFB8;border-radius:var(--radius-sm);padding:24px;text-align:center;color:#2D7A2D;font-size:0.92rem;font-weight:500}
+@media(max-width:768px){.booking-wrap{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}}
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:var(--transition)}
+.review-card:hover{box-shadow:0 8px 24px var(--shadow)}
+.review-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.review-avatar{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.95rem;flex-shrink:0}
+.review-name{font-weight:600;font-size:0.95rem}
+.review-meta{font-size:0.78rem;color:var(--brown)}
+.review-stars{color:var(--gold);font-size:0.9rem;margin-bottom:10px}
+.review-text{font-size:0.88rem;color:var(--brown);line-height:1.65}
+.review-result{display:inline-block;font-size:0.75rem;font-weight:600;background:var(--gold-pale);color:var(--gold);padding:3px 10px;border-radius:50px;margin-top:12px}
+@media(max-width:700px){.reviews-grid{grid-template-columns:1fr}}
+.review-form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px;max-width:640px;margin:48px auto 0}
+.star-btn{background:none;border:none;font-size:1.4rem;cursor:pointer;filter:grayscale(1);transition:var(--transition)}
+.star-btn.active{filter:none}
+/* UPDATES */
+.updates-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.update-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:var(--transition)}
+.update-card:hover{box-shadow:0 8px 24px var(--shadow);transform:translateY(-2px)}
+.update-card-body{padding:24px}
+.update-category{display:inline-block;font-size:0.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:var(--gold-pale);color:var(--gold);padding:4px 12px;border-radius:50px;margin-bottom:12px}
+.update-title{font-size:1.05rem;font-weight:700;margin-bottom:10px;line-height:1.4}
+.update-date{font-size:0.78rem;color:var(--brown);margin-bottom:12px}
+.update-preview,.update-full{font-size:0.88rem;color:var(--brown);line-height:1.65}
+.btn-readmore{background:none;border:none;color:var(--gold);font-weight:600;font-size:0.85rem;cursor:pointer;padding:0;margin-top:12px;font-family:'DM Sans',sans-serif;transition:var(--transition)}
+.btn-readmore:hover{color:var(--black)}
+@media(max-width:700px){.updates-grid{grid-template-columns:1fr}}
+.admin-form-card{background:var(--gold-pale);border:2px solid var(--gold);border-radius:var(--radius);padding:28px;margin-bottom:40px}
+.btn-admin{padding:8px 18px;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;border:2px solid var(--border);background:var(--white);color:var(--brown);transition:var(--transition);font-family:'DM Sans',sans-serif}
+.btn-admin:hover{border-color:var(--gold);color:var(--gold)}
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.contact-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;display:flex;align-items:center;gap:14px}
+.contact-icon{font-size:1.4rem}
+.contact-block-label{font-size:0.75rem;color:var(--brown);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+.contact-block-val{font-size:0.95rem;font-weight:600;color:var(--black);margin-top:2px}
+.contact-block-val a{color:inherit;text-decoration:none}
+.contact-block-val a:hover{color:var(--gold)}
+.social-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--radius-sm);font-size:0.85rem;font-weight:600;cursor:pointer;border:2px solid var(--border);background:var(--card);color:var(--black);transition:var(--transition);text-decoration:none}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+@media(max-width:768px){.contact-wrap{grid-template-columns:1fr}}
+/* FOOTER */
+.footer{background:var(--black);color:var(--white);padding:60px 5% 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand p{color:#9A8A78;font-size:0.88rem;margin-top:16px;line-height:1.7;max-width:300px}
+.footer-logo{display:flex;align-items:center;gap:10px}
+.footer-logo-text{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700}
+.footer-h{font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-links li button{background:none;border:none;color:#9A8A78;font-size:0.88rem;cursor:pointer;padding:0;text-align:left;transition:var(--transition);font-family:'DM Sans',sans-serif}
+.footer-links li button:hover{color:var(--gold)}
+.footer-contact-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer-contact-list li{color:#9A8A78;font-size:0.88rem}
+.footer-contact-list a{color:#9A8A78;text-decoration:none}
+.footer-contact-list a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid #2A2A2A;padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:#6B6B6B;flex-wrap:wrap;gap:8px}
+.footer-social{display:flex;gap:12px}
+.footer-social a{width:34px;height:34px;border-radius:50%;border:1px solid #2A2A2A;display:flex;align-items:center;justify-content:center;font-size:0.9rem;text-decoration:none;transition:var(--transition)}
+.footer-social a:hover{border-color:var(--gold);background:var(--gold)}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr;gap:32px}}
+/* WHATSAPP */
+.wa-btn{position:fixed;bottom:24px;right:24px;z-index:999;width:54px;height:54px;border-radius:50%;background:#25D366;color:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.5rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);transition:var(--transition)}
+.wa-btn:hover{transform:scale(1.1)}
+/* PAGE HEADER */
+.page-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:60px 5% 48px}
+.page-header-inner{max-width:640px}
+.page-header h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:12px}
+.page-header p{color:var(--brown);font-size:1rem;line-height:1.7}
+/* HIGHLIGHT STRIP */
+.highlight-strip{background:linear-gradient(135deg,var(--black) 0%,#2D2215 100%);color:var(--white);padding:64px 5%;text-align:center}
+.highlight-strip h2{font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:12px}
+.highlight-strip p{color:#BBA88A;margin-bottom:28px}
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.filter-tab{padding:7px 16px;border-radius:50px;font-size:0.82rem;font-weight:600;cursor:pointer;border:2px solid var(--border);background:var(--white);color:var(--brown);transition:var(--transition);font-family:'DM Sans',sans-serif}
+.filter-tab:hover,.filter-tab.active{border-color:var(--gold);background:var(--gold-pale);color:var(--gold)}
+/* TOAST */
+.toast{position:fixed;bottom:90px;right:24px;z-index:9999;background:var(--black);color:var(--white);padding:14px 20px;border-radius:var(--radius-sm);font-size:0.88rem;font-weight:500;box-shadow:0 8px 28px var(--shadow);max-width:280px;animation:fadeUp 0.3s ease}
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp 0.6s ease both}
+.delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.2s}.delay-3{animation-delay:0.3s}.delay-4{animation-delay:0.4s}
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ============================================================
+   ✏️  CONFIG — Edit everything here
+   ============================================================ */
+const CONFIG = {
+  name: "Midnight School",
+  tagline: "Turning Midnight Dreams into Reality",
+  subTagline: "Bangladesh's dedicated IELTS & Spoken English preparation platform — online, flexible, and result-focused.",
+
+  phone: "+8801331234308",
+  whatsapp: "+8801331234308",
+  email: "midnightschool2024@gmail.com",
+  facebook: "https://web.facebook.com/midnightschool",        // ← paste Facebook URL here
+  youtube: "https://www.youtube.com/@midnightschoolbd",         // ← paste YouTube URL here
+  location: "Bangladesh (Fully Online)",
+  scheduleLink: "https://docs.google.com/spreadsheets/d/1VFAOME-e9ajjXsFY1n1a5LCuiJntU-5yVtd0H-LpAqk/edit?gid=0#gid=0",    // ← paste Google Sheet link here
+
+  stats: [
+    { value: 500, suffix: "+", label: "Students Taught" },
+    { value: 300, suffix: "+", label: "Mock Tests Done" },
+    { value: 98,  suffix: "%", label: "Satisfaction Rate" },
+    { value: 4.9, suffix: "★", label: "Average Rating", decimal: true },
+  ],
+
+  courses: [
+    { id:1, icon:"📘", title:"IELTS Academic", badge:"Most Popular",
+      desc:"Comprehensive preparation covering all four modules — Listening, Reading, Writing, and Speaking. Structured lessons, practice tests, and personalized feedback to get your target band score.",
+      features:["All 4 Modules Covered","Practice Tests Included","Personalized Feedback","Flexible Schedule","Expert Trainer"],
+      fee:"3,000 – 8,000 BDT", duration:"Depends on duration selected", format:"100% Online" },
+    { id:2, icon:"🗣️", title:"Spoken English Course", badge:"Beginner Friendly",
+      desc:"Build real fluency and confidence in everyday English. From pronunciation and grammar to conversation skills — designed for Bangladeshi learners at every level.",
+      features:["Pronunciation Training","Grammar in Context","Conversation Practice","Live Sessions","Confidence Building"],
+      fee:"3,000 – 8,000 BDT", duration:"Depends on duration selected", format:"100% Online" },
+    { id:3, icon:"🎤", title:"Speaking Module Course", badge:"High Demand",
+      desc:"Laser-focused on the IELTS Speaking module. Master Part 1, 2 & 3 strategies, topic vocabulary, fluency techniques, and cue card handling with mock sessions built in.",
+      features:["Part 1, 2 & 3 Strategy","Cue Card Mastery","Mock Sessions Included","Vocabulary Building","Band Score Targeting"],
+      fee:"3,000 – 8,000 BDT", duration:"Depends on duration selected", format:"100% Online" },
+  ],
+
+  speakingPackages: [
+    { id:"starter",  name:"Starter Pack",  icon:"🌱", tests:1, price:200,  bestFor:"Checking your current level",                        features:["Instant Result","Feedback + Suggestions","Flexible Time Slot"],                                                highlight:false },
+    { id:"improver", name:"Improver Pack", icon:"📈", tests:3, price:600,  bestFor:"Level check + step-by-step improvement",              features:["Progress Report","Personalized Feedback","Priority Time Slot"],                                                   highlight:false },
+    { id:"achiever", name:"Achiever Pack", icon:"🎯", tests:5, price:1000, bestFor:"Serious learners aiming for solid preparation",       features:["Progress Report","Mock Recordings for self-review","Detailed Feedback","High Priority Time Slot"],               highlight:true  },
+    { id:"champion", name:"Champion Pack", icon:"🏆", tests:8, price:1600, bestFor:"Final exam prep with full trainer guidance",          features:["Progress Reports after each phase","All Mock Recordings","Expert Feedback + Suggestions","Flexible Time (discussed with trainer)"], highlight:false },
+  ],
+
+  writingPackages: [
+    { id:"basic",    name:"Basic Evaluation",    icon:"✍️", price:150, per:"per set", desc:"Each set = 1 Writing Task 1 + 1 Writing Task 2", features:["Written Feedback","Short Evaluation","Score Estimate","Quick Turnaround"],                                    highlight:false },
+    { id:"detailed", name:"Detailed Evaluation", icon:"🎥", price:300, per:"per set", desc:"Each set = 1 Writing Task 1 + 1 Writing Task 2", features:["Line-by-line Explanation","Live Video Call Session","Personalized Feedback","Recorded Session Provided"],    highlight:true  },
+  ],
+
+  // ── Add/edit reviews here ──
+  initialReviews: [
+    { id:1, name:"Tasfia Rahman",  course:"IELTS Academic",        result:"Band 7.0",         rating:5, text:"Midnight School completely changed how I approached IELTS. The speaking sessions were incredibly helpful and my trainer's feedback was always detailed and actionable. Achieved my target band in the first attempt!", date:"March 2024",    initials:"TR" },
+    { id:2, name:"Rafiul Islam",   course:"Speaking Module Course", result:"Band 7.5 Speaking", rating:5, text:"I was struggling with Part 2 cue cards badly. After just 4 mock tests with Midnight School, my fluency and confidence improved drastically. Highly recommend the Achiever Pack!",                               date:"February 2024", initials:"RI" },
+    { id:3, name:"Nusrat Jahan",   course:"Spoken English Course",  result:"Improved fluency", rating:5, text:"As someone who was afraid to speak English in public, this course was life-changing. The trainer was patient, encouraging and the sessions were always fun. I can now speak confidently in meetings.",            date:"January 2024",  initials:"NJ" },
+    { id:4, name:"Mehedi Hasan",   course:"IELTS Academic",         result:"Band 6.5",         rating:5, text:"Very professional and structured course. The practice tests and personalized feedback sessions helped me understand my weak areas. Great value for the fee charged.",                                              date:"April 2024",    initials:"MH" },
+  ],
+
+  // ── Add/edit updates here ──
+  initialUpdates: [
+    { id:1, title:"New Speaking Mock Schedule Available for May 2024",     category:"Announcement", date:"April 20, 2024", content:"We have opened new speaking mock test slots for May 2024. Limited seats available. Check the schedule link and book your slot early to secure your preferred time." },
+    { id:2, title:"Top 5 Tips to Score 7+ in IELTS Writing Task 2",       category:"Tip",          date:"April 15, 2024", content:"Writing Task 2 accounts for 2/3 of your writing score. Here are our top 5 strategies: 1) Always plan before writing. 2) Use a clear 4-paragraph structure. 3) Vary your sentence types. 4) Avoid repeating words — use paraphrasing. 5) Always leave 5 minutes to review." },
+    { id:3, title:"Student Achievement: Tasfia Scores Band 7.5!",         category:"Result",       date:"April 10, 2024", content:"We are thrilled to share that our student Tasfia Rahman achieved Band 7.5 in IELTS Academic after completing our full course. We are so proud of her dedication and hard work. Congratulations!" },
+    { id:4, title:"Writing Evaluation Service Now Available",              category:"New Service",  date:"April 5, 2024",  content:"We have officially launched our Writing Evaluation packages! Get expert evaluation of your IELTS Writing Tasks with detailed feedback. Two packages available — Basic (150 BDT) and Detailed with Live Session (300 BDT)." },
+  ],
+};
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function Stars({ n=5 }) { return React.createElement('span',null,"★".repeat(n)+"☆".repeat(5-n)); }
+
+function Toast({ message, onClose }) {
+  useEffect(() => { const t = setTimeout(onClose, 3500); return () => clearTimeout(t); }, []);
+  return <div className="toast">{message}</div>;
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+function Nav({ page, setPage }) {
+  const [open, setOpen] = useState(false);
+  const links = ["Home","Courses","Mock Tests","Reviews","Updates","Contact"];
+  return (
+    <>
+      <nav className="nav">
+        <div className="nav-logo" onClick={() => { setPage("Home"); setOpen(false); }}>
+          <div className="nav-logo-icon">🌙</div>
+          <span className="nav-logo-text">Midnight School</span>
+        </div>
+        <div className="nav-links">
+          {links.map(l => <button key={l} className={`nav-link ${page===l?"active":""}`} onClick={() => setPage(l)}>{l}</button>)}
+          <button className="nav-cta" onClick={() => setPage("Mock Tests")}>Book a Mock</button>
+        </div>
+        <button className="hamburger" onClick={() => setOpen(o => !o)}>
+          <span/><span/><span/>
+        </button>
+      </nav>
+      <div className={`mobile-menu ${open?"open":""}`}>
+        {links.map(l => <button key={l} className={`mobile-link ${page===l?"active":""}`} onClick={() => { setPage(l); setOpen(false); }}>{l}</button>)}
+        <button className="btn-primary" style={{marginTop:8}} onClick={() => { setPage("Mock Tests"); setOpen(false); }}>Book a Mock</button>
+      </div>
+    </>
+  );
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+function Footer({ setPage }) {
+  return (
+    <footer className="footer">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <div className="footer-logo">
+            <div className="nav-logo-icon">🌙</div>
+            <span className="footer-logo-text">Midnight School</span>
+          </div>
+          <p>Turning midnight dreams into reality. Bangladesh's dedicated IELTS & Spoken English platform — online, flexible, and result-focused.</p>
+          <div className="footer-social" style={{marginTop:20}}>
+            <a href={CONFIG.facebook} target="_blank" rel="noreferrer">📘</a>
+            <a href={CONFIG.youtube} target="_blank" rel="noreferrer">▶️</a>
+            <a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer">💬</a>
+          </div>
+        </div>
+        <div>
+          <div className="footer-h">Quick Links</div>
+          <ul className="footer-links">
+            {["Home","Courses","Mock Tests","Reviews","Updates","Contact"].map(l => <li key={l}><button onClick={() => setPage(l)}>{l}</button></li>)}
+          </ul>
+        </div>
+        <div>
+          <div className="footer-h">Contact</div>
+          <ul className="footer-contact-list">
+            <li>📞 <a href={`tel:${CONFIG.phone}`}>{CONFIG.phone}</a></li>
+            <li>📧 <a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a></li>
+            <li>📍 {CONFIG.location}</li>
+            <li style={{marginTop:8}}><a href={CONFIG.facebook} target="_blank" rel="noreferrer">📘 Facebook</a></li>
+            <li><a href={CONFIG.youtube} target="_blank" rel="noreferrer">▶️ YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© 2024 Midnight School. All rights reserved.</span>
+        <span>Made with 🌙 in Bangladesh</span>
+      </div>
+    </footer>
+  );
+}
+
+/* ============================================================
+   HOME
+   ============================================================ */
+function HomePage({ setPage }) {
+  const [count, setCount] = useState([0,0,0,0]);
+  const statsRef = useRef(null);
+  const animated = useRef(false);
+
+  useEffect(() => {
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !animated.current) {
+        animated.current = true;
+        CONFIG.stats.forEach((s,i) => {
+          const dur=1500, step=20; let cur=0;
+          const inc = s.value/(dur/step);
+          const t = setInterval(() => {
+            cur = Math.min(cur+inc, s.value);
+            setCount(p => { const n=[...p]; n[i]=s.decimal?parseFloat(cur.toFixed(1)):Math.floor(cur); return n; });
+            if(cur>=s.value) clearInterval(t);
+          }, step);
+        });
+      }
+    }, {threshold:0.3});
+    if(statsRef.current) obs.observe(statsRef.current);
+    return () => obs.disconnect();
+  }, []);
+
+  const features = [
+    {icon:"🎯",title:"Expert Trainers",desc:"Trained by IELTS-experienced educators who know exactly what examiners look for."},
+    {icon:"🕐",title:"Flexible Scheduling",desc:"Book sessions that fit your routine — no fixed batches, you choose your time."},
+    {icon:"📊",title:"Personalized Feedback",desc:"Every mock and assignment comes with detailed, actionable feedback tailored to you."},
+    {icon:"🏆",title:"Proven Results",desc:"Hundreds of students have achieved their target band scores with us."},
+    {icon:"📱",title:"100% Online",desc:"Study from anywhere in Bangladesh — all sessions are conducted online."},
+    {icon:"💬",title:"Community Support",desc:"Join a community of learners, share tips, and stay motivated together."},
+  ];
+
+  return (
+    <div>
+      <section className="hero">
+        <div className="hero-bg-c hero-bg-c1"/>
+        <div className="hero-bg-c hero-bg-c2"/>
+        <div className="hero-content">
+          <div className="hero-badge fade-up">🌙 IELTS & Spoken English Preparation</div>
+          <h1 className="hero-h1 fade-up delay-1">Turning <em>Midnight</em><br/>Dreams into Reality</h1>
+          <p className="hero-sub fade-up delay-2">{CONFIG.subTagline}</p>
+          <div className="hero-actions fade-up delay-3">
+            <button className="btn-primary" onClick={() => setPage("Courses")}>Explore Courses</button>
+            <button className="btn-secondary" onClick={() => setPage("Mock Tests")}>Book a Mock Test</button>
+          </div>
+        </div>
+        <div className="hero-float fade-up delay-4">
+          <div className="hero-float-card"><div className="number">500+</div><div className="label">Students Taught</div></div>
+          <div className="hero-float-card"><div className="number">4.9★</div><div className="label">Average Rating</div></div>
+          <div className="hero-float-card"><div className="number">98%</div><div className="label">Satisfaction Rate</div></div>
+        </div>
+      </section>
+
+      <section className="section" ref={statsRef}>
+        <div className="stats-grid">
+          {CONFIG.stats.map((s,i) => (
+            <div key={i} className="stat-cell">
+              <div className="stat-num">{count[i]}{s.suffix}</div>
+              <div className="stat-label">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="section-label mb-8">Why Choose Us</div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-end",flexWrap:"wrap",gap:16,marginBottom:40}}>
+          <h2 className="section-title" style={{margin:0}}>Why Midnight School?</h2>
+          <p className="section-sub" style={{maxWidth:380}}>Everything you need to reach your target band score — in one place.</p>
+        </div>
+        <div className="features-grid">
+          {features.map((f,i) => (
+            <div key={i} className="feature-card">
+              <div className="feature-icon">{f.icon}</div>
+              <div className="feature-title">{f.title}</div>
+              <div className="feature-desc">{f.desc}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section-label mb-8 text-center">Our Courses</div>
+        <h2 className="section-title text-center mb-16">What We Offer</h2>
+        <p className="section-sub center mb-48">Structured, expert-led courses designed for Bangladeshi learners aiming for real results.</p>
+        <div className="courses-grid">
+          {CONFIG.courses.map(c => (
+            <div key={c.id} className="course-card">
+              <div className="course-card-top">
+                <div className="course-badge">{c.badge}</div>
+                <div className="course-icon">{c.icon}</div>
+                <div className="course-title">{c.title}</div>
+                <p className="course-desc">{c.desc}</p>
+                <ul className="course-features">{c.features.slice(0,3).map((f,i) => <li key={i}>{f}</li>)}</ul>
+              </div>
+              <div className="course-card-bottom">
+                <div className="course-fee">{c.fee}<span>{c.format}</span></div>
+                <button className="btn-sm" onClick={() => setPage("Courses")}>View Details</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div className="highlight-strip">
+        <h2>Try Our Speaking Mock — Know Your Level Today</h2>
+        <p>Start with our Starter Pack for just 200 BDT. Get instant results, feedback & suggestions.</p>
+        <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
+          <button className="btn-gold" onClick={() => setPage("Mock Tests")}>See All Packages</button>
+          <a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer"
+            style={{padding:"14px 28px",borderRadius:10,border:"2px solid #9A8A78",color:"#BBA88A",fontWeight:700,fontSize:"0.95rem",textDecoration:"none"}}>
+            💬 WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <section className="section">
+        <div className="section-label mb-8 text-center">Student Stories</div>
+        <h2 className="section-title text-center mb-48">What Our Students Say</h2>
+        <div className="reviews-grid">
+          {CONFIG.initialReviews.slice(0,2).map(r => (
+            <div key={r.id} className="review-card">
+              <div className="review-top">
+                <div className="review-avatar">{r.initials}</div>
+                <div><div className="review-name">{r.name}</div><div className="review-meta">{r.course} · {r.date}</div></div>
+              </div>
+              <div className="review-stars"><Stars n={r.rating}/></div>
+              <p className="review-text">{r.text}</p>
+              <span className="review-result">🏆 {r.result}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{textAlign:"center",marginTop:32}}>
+          <button className="btn-secondary" onClick={() => setPage("Reviews")}>Read All Reviews →</button>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="section-label mb-8">Latest</div>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:16,marginBottom:40}}>
+          <h2 className="section-title" style={{margin:0}}>Updates & News</h2>
+          <button className="btn-secondary" onClick={() => setPage("Updates")}>See All Updates →</button>
+        </div>
+        <div className="updates-grid">
+          {CONFIG.initialUpdates.slice(0,2).map(u => (
+            <div key={u.id} className="update-card">
+              <div className="update-card-body">
+                <span className="update-category">{u.category}</span>
+                <div className="update-title">{u.title}</div>
+                <div className="update-date">📅 {u.date}</div>
+                <p className="update-preview">{u.content.slice(0,120)}...</p>
+                <button className="btn-readmore" onClick={() => setPage("Updates")}>Read more →</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ============================================================
+   COURSES
+   ============================================================ */
+function CoursesPage({ setPage }) {
+  return (
+    <div>
+      <div className="page-header">
+        <div className="page-header-inner">
+          <div className="section-label mb-8">Our Courses</div>
+          <h1>Expert-Led Courses</h1>
+          <p>Structured, personalized preparation for IELTS and Spoken English — fully online, flexible to your schedule.</p>
+        </div>
+      </div>
+      <section className="section">
+        <div style={{display:"flex",flexDirection:"column",gap:32}}>
+          {CONFIG.courses.map(c => (
+            <div key={c.id} style={{background:"var(--card)",border:"1px solid var(--border)",borderRadius:"var(--radius)",overflow:"hidden",display:"grid",gridTemplateColumns:"1fr 2fr"}}>
+              <div style={{background:"var(--bg2)",padding:"40px 32px",display:"flex",flexDirection:"column",gap:12,justifyContent:"center"}}>
+                <div style={{fontSize:"3rem"}}>{c.icon}</div>
+                <div className="course-badge">{c.badge}</div>
+                <h3 style={{fontSize:"1.5rem",fontFamily:"'Playfair Display',serif"}}>{c.title}</h3>
+                <div style={{fontSize:"0.85rem",color:"var(--brown)"}}><strong style={{display:"block",marginBottom:4,color:"var(--black)"}}>Format</strong>{c.format}</div>
+                <div style={{fontSize:"0.85rem",color:"var(--brown)"}}><strong style={{display:"block",marginBottom:4,color:"var(--black)"}}>Duration</strong>{c.duration}</div>
+                <div style={{fontFamily:"'Playfair Display',serif",fontSize:"1.3rem",fontWeight:700,color:"var(--gold)",marginTop:8}}>{c.fee}</div>
+                <button className="btn-primary" style={{marginTop:8}} onClick={() => setPage("Contact")}>Enquire Now</button>
+              </div>
+              <div style={{padding:"40px 32px"}}>
+                <p style={{color:"var(--brown)",lineHeight:1.75,marginBottom:28,fontSize:"0.95rem"}}>{c.desc}</p>
+                <div style={{fontWeight:700,marginBottom:16,fontSize:"0.9rem",letterSpacing:"1px",textTransform:"uppercase",color:"var(--gold)",fontFamily:"'DM Sans',sans-serif"}}>What's Included</div>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"10px 24px"}}>
+                  {c.features.map((f,i) => <div key={i} style={{display:"flex",alignItems:"center",gap:8,fontSize:"0.9rem",color:"var(--brown)"}}><span style={{color:"var(--gold)",fontWeight:700}}>✓</span>{f}</div>)}
+                </div>
+                <div style={{marginTop:28,padding:"16px 20px",background:"var(--gold-pale)",borderRadius:"var(--radius-sm)",border:"1px solid var(--border)"}}>
+                  <strong style={{fontSize:"0.85rem"}}>💡 Note:</strong>
+                  <span style={{fontSize:"0.85rem",color:"var(--brown)",marginLeft:6}}>Fee depends on the duration of the course you select. Contact us to discuss the best plan for your goals.</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{textAlign:"center",marginTop:48}}>
+          <p style={{color:"var(--brown)",marginBottom:20,fontSize:"0.95rem"}}>Not sure which course is right for you?</p>
+          <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
+            <button className="btn-primary" onClick={() => setPage("Contact")}>Contact Us</button>
+            <a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer">
+              <button className="btn-secondary">💬 WhatsApp Us</button>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ============================================================
+   MOCK TESTS
+   ============================================================ */
+function MockTestsPage() {
+  const [form, setForm] = useState({ name:"", phone:"", email:"", packageId:"", message:"", file:null });
+  const [slots, setSlots] = useState([]);
+  const [submitted, setSubmitted] = useState(false);
+  const [activeTab, setActiveTab] = useState("speaking");
+  const [toast, setToast] = useState(null);
+
+  const handlePackageChange = (pkgId) => {
+    setForm(f => ({...f, packageId:pkgId}));
+    const sp = CONFIG.speakingPackages.find(p => p.id===pkgId);
+    setSlots(Array.from({length: sp ? sp.tests : 1}, () => ({date:"",time:""})));
+  };
+
+  const updateSlot = (i, field, val) => setSlots(prev => prev.map((s,idx) => idx===i ? {...s,[field]:val} : s));
+
+  const selectedSpeaking = CONFIG.speakingPackages.find(p => p.id===form.packageId);
+  const selectedWriting  = CONFIG.writingPackages.find(p => p.id===form.packageId);
+  const selectedPack     = selectedSpeaking || selectedWriting;
+
+  const scrollToForm = (pkgId) => {
+    handlePackageChange(pkgId);
+    setTimeout(() => document.getElementById("booking-form")?.scrollIntoView({behavior:"smooth"}), 50);
+  };
+
+  const handleSubmit = () => {
+    if (!form.name || !form.phone || !form.packageId) { setToast("Please fill in name, phone and select a package."); return; }
+    if (slots.some(s => !s.date || !s.time)) { setToast("Please fill in date & time for every slot."); return; }
+    setSubmitted(true);
+  };
+
+  return (
+    <div>
+      {toast && <Toast message={toast} onClose={() => setToast(null)}/>}
+      <div className="page-header">
+        <div className="page-header-inner">
+          <div className="section-label mb-8">Mock Test Booking</div>
+          <h1>Book Your Mock Test</h1>
+          <p>Choose a package, check available schedules, and book your slot. We'll confirm within 24 hours.</p>
+        </div>
+      </div>
+
+      <section className="section" style={{paddingBottom:0}}>
+        <div style={{display:"flex",gap:0,borderBottom:"2px solid var(--border)",marginBottom:40}}>
+          {[["speaking","🎤 Speaking Mock Packages"],["writing","✍️ Writing Evaluation Packages"]].map(([k,l]) => (
+            <button key={k} onClick={() => setActiveTab(k)} style={{padding:"14px 28px",background:"none",border:"none",borderBottom:activeTab===k?"3px solid var(--gold)":"3px solid transparent",color:activeTab===k?"var(--gold)":"var(--brown)",fontWeight:700,fontSize:"0.92rem",cursor:"pointer",fontFamily:"'DM Sans',sans-serif",transition:"all 0.2s",marginBottom:-2}}>{l}</button>
+          ))}
+        </div>
+
+        {activeTab==="speaking" && (
+          <>
+            <div className="section-label mb-8 text-center">✨ IELTS Speaking Mock Test</div>
+            <h2 className="section-title text-center mb-16">Speaking Mock Packages</h2>
+            <p className="section-sub center mb-48">Choose the package that fits your preparation level and goals.</p>
+            <div className="packages-grid">
+              {CONFIG.speakingPackages.map(p => (
+                <div key={p.id} className={`pack-card ${p.highlight?"highlighted":""} ${form.packageId===p.id?"selected-pack":""}`}>
+                  {p.highlight && <div className="pack-badge">POPULAR</div>}
+                  <div className="pack-icon">{p.icon}</div>
+                  <div className="pack-name">{p.name}</div>
+                  <div className="pack-tests">👉 {p.tests} Mock Test{p.tests>1?"s":""}</div>
+                  <div className="pack-price">{p.price} BDT</div>
+                  <div className="pack-desc">🎯 Best for: {p.bestFor}</div>
+                  <ul className="pack-features">{p.features.map((f,i) => <li key={i} className="pack-feature">{f}</li>)}</ul>
+                  <button className="btn-pack" onClick={() => scrollToForm(p.id)}>{form.packageId===p.id?"✓ Selected":"Book This Pack"}</button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        {activeTab==="writing" && (
+          <>
+            <div className="section-label mb-8 text-center">✍️ Writing Evaluation</div>
+            <h2 className="section-title text-center mb-16">Writing Evaluation Packages</h2>
+            <p className="section-sub center mb-48">Each set includes 1 Writing Task 1 + 1 Writing Task 2.</p>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:24,maxWidth:760,margin:"0 auto"}}>
+              {CONFIG.writingPackages.map(p => (
+                <div key={p.id} className={`pack-card ${p.highlight?"highlighted":""}`} style={{minHeight:320}}>
+                  {p.highlight && <div className="pack-badge">BEST VALUE</div>}
+                  <div className="pack-icon">{p.icon}</div>
+                  <div className="pack-name">{p.name}</div>
+                  <div className="pack-price">{p.price} BDT</div>
+                  <div className="pack-per">{p.per}</div>
+                  <div className="pack-desc">{p.desc}</div>
+                  <ul className="pack-features">{p.features.map((f,i) => <li key={i} className="pack-feature">{f}</li>)}</ul>
+                  <button className="btn-pack" onClick={() => scrollToForm(p.id)}>{form.packageId===p.id?"✓ Selected":"Book This"}</button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+
+      <section className="section" id="booking-form">
+        <div className="booking-wrap">
+          <div className="booking-info">
+            <div className="section-label mb-8">Book Your Slot</div>
+            <h3>Ready to Book?</h3>
+            <p>First, check available schedules on our Google Sheet. Then select your package — the form will automatically show one date & time slot for <strong>each test</strong> in your package.</p>
+            <a href={CONFIG.scheduleLink} target="_blank" rel="noreferrer" className="schedule-link">📅 View Available Schedules</a>
+            {selectedPack && (
+              <div style={{marginTop:20,padding:"16px 20px",background:"var(--gold-pale)",borderRadius:"var(--radius-sm)",border:"2px solid var(--gold)"}}>
+                <strong style={{fontSize:"0.9rem"}}>✅ Selected: {selectedPack.name}</strong>
+                {selectedSpeaking && <p style={{fontSize:"0.82rem",color:"var(--brown)",marginTop:4}}>You'll pick <strong>{selectedSpeaking.tests} separate slot{selectedSpeaking.tests>1?"s":""}</strong> below — one per mock test.</p>}
+              </div>
+            )}
+            <div style={{marginTop:20,padding:"20px",background:"var(--bg2)",borderRadius:"var(--radius-sm)",border:"1px solid var(--border)"}}>
+              <strong style={{fontSize:"0.9rem"}}>💳 Payment Method</strong>
+              <p style={{fontSize:"0.85rem",color:"var(--brown)",marginTop:8,lineHeight:1.6}}> BKash Number : 01309187620.
+
+Please use the “Send Money” option or "Bank-to-bKash" transfer through your banking app. After payment Upload your payment screenshot. We will confirm your slot within 4/6 hours.</p>
+            </div>
+          </div>
+
+          <div className="form-card">
+            {submitted ? (
+              <div className="success-msg">
+                <div style={{fontSize:"2rem",marginBottom:12}}>✅</div>
+                <strong>Booking Submitted!</strong>
+                <p style={{marginTop:8,color:"var(--brown)"}}>Thank you! We'll contact you shortly to confirm your slot{slots.length>1?"s":""}.</p>
+              </div>
+            ) : (
+              <>
+                <h3 style={{fontFamily:"'Playfair Display',serif",fontSize:"1.3rem",marginBottom:24}}>Booking Form</h3>
+                <div className="form-grid">
+                  <div className="form-group">
+                    <label className="form-label">Full Name *</label>
+                    <input className="form-input" placeholder="Your full name" value={form.name} onChange={e => setForm(f=>({...f,name:e.target.value}))}/>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Phone Number *</label>
+                    <input className="form-input" placeholder="+880 ..." value={form.phone} onChange={e => setForm(f=>({...f,phone:e.target.value}))}/>
+                  </div>
+                  <div className="form-group full">
+                    <label className="form-label">Email Address</label>
+                    <input className="form-input" type="email" placeholder="your@email.com" value={form.email} onChange={e => setForm(f=>({...f,email:e.target.value}))}/>
+                  </div>
+                  <div className="form-group full">
+                    <label className="form-label">Select Package *</label>
+                    <select className="form-select" value={form.packageId} onChange={e => handlePackageChange(e.target.value)}>
+                      <option value="">Choose a package...</option>
+                      <optgroup label="🎤 Speaking Mock Test">
+                        {CONFIG.speakingPackages.map(p => <option key={p.id} value={p.id}>{p.name} — {p.tests} test{p.tests>1?"s":""} @ {p.price} BDT</option>)}
+                      </optgroup>
+                      <optgroup label="✍️ Writing Evaluation">
+                        {CONFIG.writingPackages.map(p => <option key={p.id} value={p.id}>{p.name} @ {p.price} BDT/set</option>)}
+                      </optgroup>
+                    </select>
+                  </div>
+                </div>
+
+                {slots.length>0 && (
+                  <div style={{margin:"20px 0"}}>
+                    <div style={{fontSize:"0.82rem",fontWeight:700,letterSpacing:"1.5px",textTransform:"uppercase",color:"var(--gold)",marginBottom:14,fontFamily:"'DM Sans',sans-serif"}}>
+                      {selectedSpeaking ? `📅 Pick Your ${slots.length} Test Slot${slots.length>1?"s":""}` : "📅 Pick Your Preferred Slot"}
+                    </div>
+                    <div style={{display:"flex",flexDirection:"column",gap:12}}>
+                      {slots.map((slot,i) => (
+                        <div key={i} style={{background:"var(--bg2)",border:"1px solid var(--border)",borderRadius:"var(--radius-sm)",padding:"16px 18px"}}>
+                          <div style={{fontSize:"0.82rem",fontWeight:700,color:"var(--brown)",marginBottom:10}}>
+                            {selectedSpeaking ? `Mock Test ${i+1} of ${slots.length}` : "Preferred Slot"}
+                          </div>
+                          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}>
+                            <div className="form-group">
+                              <label className="form-label">Date *</label>
+                              <input className="form-input" type="date" value={slot.date} onChange={e => updateSlot(i,"date",e.target.value)}/>
+                            </div>
+                            <div className="form-group">
+                              <label className="form-label">Time *</label>
+                              <input className="form-input" type="time" value={slot.time} onChange={e => updateSlot(i,"time",e.target.value)}/>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="form-grid" style={{marginTop:8}}>
+                  <div className="form-group full">
+                    <label className="form-label">Payment Screenshot *</label>
+                    <label className="form-file-label">
+                      {form.file ? `✅ ${form.file.name}` : "📎 Click to upload payment screenshot"}
+                      <input type="file" accept="image/*" style={{display:"none"}} onChange={e => setForm(f=>({...f,file:e.target.files[0]}))}/>
+                    </label>
+                  </div>
+                  <div className="form-group full">
+                    <label className="form-label">Message (optional)</label>
+                    <textarea className="form-textarea" placeholder="Any additional info..." value={form.message} onChange={e => setForm(f=>({...f,message:e.target.value}))}/>
+                  </div>
+                </div>
+                <button className="btn-submit" onClick={handleSubmit}>Submit Booking</button>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+function ReviewsPage() {
+  const [reviews, setReviews] = useState(CONFIG.initialReviews);
+  const [filter, setFilter] = useState("All");
+  const [form, setForm] = useState({name:"",course:"",result:"",rating:5,text:""});
+  const [submitted, setSubmitted] = useState(false);
+  const [hover, setHover] = useState(0);
+  const [toast, setToast] = useState(null);
+
+  const cats = ["All","IELTS Academic","Speaking Module Course","Spoken English Course","Mock Test"];
+  const filtered = filter==="All" ? reviews : reviews.filter(r => r.course===filter);
+
+  const handleSubmit = () => {
+    if (!form.name||!form.text) { setToast("Name and review are required."); return; }
+    setReviews(r => [{id:Date.now(),name:form.name,course:form.course||"General",result:form.result,rating:form.rating,text:form.text,date:new Date().toLocaleString("en-US",{month:"long",year:"numeric"}),initials:form.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()},...r]);
+    setSubmitted(true);
+  };
+
+  return (
+    <div>
+      {toast && <Toast message={toast} onClose={() => setToast(null)}/>}
+      <div className="page-header">
+        <div className="page-header-inner">
+          <div className="section-label mb-8">Student Stories</div>
+          <h1>What Our Students Say</h1>
+          <p>Real stories from real learners who turned their midnight dreams into reality.</p>
+        </div>
+      </div>
+      <section className="section">
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:24,marginBottom:48}}>
+          <div style={{display:"flex",alignItems:"center",gap:16,background:"var(--card)",border:"1px solid var(--border)",borderRadius:"var(--radius)",padding:"20px 28px"}}>
+            <div style={{fontFamily:"'Playfair Display',serif",fontSize:"3rem",fontWeight:800,color:"var(--gold)",lineHeight:1}}>4.9</div>
+            <div>
+              <div style={{color:"var(--gold)",fontSize:"1.1rem"}}>★★★★★</div>
+              <div style={{fontSize:"0.82rem",color:"var(--brown)",marginTop:4}}>Based on {reviews.length} reviews</div>
+            </div>
+          </div>
+          <div className="filter-tabs">
+            {cats.map(c => <button key={c} className={`filter-tab ${filter===c?"active":""}`} onClick={() => setFilter(c)}>{c}</button>)}
+          </div>
+        </div>
+
+        <div className="reviews-grid">
+          {filtered.map(r => (
+            <div key={r.id} className="review-card">
+              <div className="review-top">
+                <div className="review-avatar">{r.initials}</div>
+                <div><div className="review-name">{r.name}</div><div className="review-meta">{r.course} · {r.date}</div></div>
+              </div>
+              <div className="review-stars"><Stars n={r.rating}/></div>
+              <p className="review-text">{r.text}</p>
+              {r.result && <span className="review-result">🏆 {r.result}</span>}
+            </div>
+          ))}
+        </div>
+
+        <div className="review-form-card">
+          {submitted ? (
+            <div className="success-msg"><div style={{fontSize:"2rem",marginBottom:12}}>🌟</div><strong>Thank you for your review!</strong><p style={{marginTop:8,color:"var(--brown)"}}>Your review has been submitted.</p></div>
+          ) : (
+            <>
+              <h3 style={{fontFamily:"'Playfair Display',serif",fontSize:"1.3rem",marginBottom:8}}>Share Your Experience</h3>
+              <p style={{color:"var(--brown)",fontSize:"0.88rem",marginBottom:24}}>Help future students by sharing your honest experience.</p>
+              <div style={{display:"flex",flexDirection:"column",gap:16}}>
+                <div className="two-col">
+                  <div className="form-group">
+                    <label className="form-label">Your Name *</label>
+                    <input className="form-input" placeholder="Full name" value={form.name} onChange={e => setForm(f=>({...f,name:e.target.value}))}/>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Course Taken</label>
+                    <select className="form-select" value={form.course} onChange={e => setForm(f=>({...f,course:e.target.value}))}>
+                      <option value="">Select course...</option>
+                      {CONFIG.courses.map(c => <option key={c.id}>{c.title}</option>)}
+                      <option>Mock Test</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Result / Achievement (optional)</label>
+                  <input className="form-input" placeholder="e.g. Band 7.0, Improved fluency..." value={form.result} onChange={e => setForm(f=>({...f,result:e.target.value}))}/>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Rating</label>
+                  <div style={{display:"flex",gap:6}}>
+                    {[1,2,3,4,5].map(n => (
+                      <button key={n} className={`star-btn ${n<=(hover||form.rating)?"active":""}`}
+                        onMouseEnter={() => setHover(n)} onMouseLeave={() => setHover(0)}
+                        onClick={() => setForm(f=>({...f,rating:n}))}>★</button>
+                    ))}
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Your Review *</label>
+                  <textarea className="form-textarea" placeholder="Share your honest experience..." value={form.text} onChange={e => setForm(f=>({...f,text:e.target.value}))}/>
+                </div>
+                <button className="btn-submit" onClick={handleSubmit}>Submit Review</button>
+              </div>
+            </>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ============================================================
+   UPDATES
+   ============================================================ */
+function UpdatesPage() {
+  const [updates, setUpdates] = useState(CONFIG.initialUpdates);
+  const [expanded, setExpanded] = useState({});
+  const [showAdmin, setShowAdmin] = useState(false);
+  const [post, setPost] = useState({title:"",category:"Announcement",date:"",content:""});
+  const [adminKey, setAdminKey] = useState("");
+  const [authed, setAuthed] = useState(false);
+  const PASS = "midnight2024"; // ← Change this password
+
+  const toggle = id => setExpanded(e => ({...e,[id]:!e[id]}));
+  const cats = ["Announcement","Tip","Result","New Service","New Batch","General"];
+
+  const addPost = () => {
+    if (!post.title||!post.content) return;
+    setUpdates(u => [{id:Date.now(),...post,date:post.date||new Date().toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})},...u]);
+    setPost({title:"",category:"Announcement",date:"",content:""});
+    setShowAdmin(false);
+  };
+
+  return (
+    <div>
+      <div className="page-header">
+        <div className="page-header-inner">
+          <div className="section-label mb-8">Latest</div>
+          <h1>Updates & News</h1>
+          <p>Stay up to date with new batches, tips, student results, and announcements.</p>
+        </div>
+      </div>
+      <section className="section">
+        <div style={{display:"flex",justifyContent:"flex-end",marginBottom:24}}>
+          <button className="btn-admin" onClick={() => setShowAdmin(s=>!s)}>{showAdmin?"✕ Cancel":"🔒 Admin: Add Post"}</button>
+        </div>
+
+        {showAdmin && (
+          <div className="admin-form-card">
+            <h3 style={{fontFamily:"'Playfair Display',serif",fontSize:"1.1rem",marginBottom:20}}>🔒 Add New Update</h3>
+            {!authed ? (
+              <div style={{display:"flex",gap:12,alignItems:"center"}}>
+                <input className="form-input" type="password" placeholder="Admin password" value={adminKey} onChange={e => setAdminKey(e.target.value)} style={{maxWidth:240}}/>
+                <button className="btn-sm" onClick={() => { if(adminKey===PASS) setAuthed(true); else alert("Wrong password"); }}>Unlock</button>
+              </div>
+            ) : (
+              <div style={{display:"flex",flexDirection:"column",gap:14}}>
+                <div className="two-col">
+                  <div className="form-group">
+                    <label className="form-label">Title *</label>
+                    <input className="form-input" placeholder="Post title" value={post.title} onChange={e => setPost(p=>({...p,title:e.target.value}))}/>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Category</label>
+                    <select className="form-select" value={post.category} onChange={e => setPost(p=>({...p,category:e.target.value}))}>
+                      {cats.map(c => <option key={c}>{c}</option>)}
+                    </select>
+                  </div>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Date (optional)</label>
+                  <input className="form-input" type="date" value={post.date} onChange={e => setPost(p=>({...p,date:e.target.value}))}/>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Content *</label>
+                  <textarea className="form-textarea" style={{minHeight:140}} placeholder="Write your update..." value={post.content} onChange={e => setPost(p=>({...p,content:e.target.value}))}/>
+                </div>
+                <button className="btn-submit" onClick={addPost}>Publish Update</button>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="updates-grid">
+          {updates.map(u => (
+            <div key={u.id} className="update-card">
+              <div className="update-card-body">
+                <span className="update-category">{u.category}</span>
+                <div className="update-title">{u.title}</div>
+                <div className="update-date">📅 {u.date}</div>
+                {expanded[u.id]
+                  ? <p className="update-full">{u.content}</p>
+                  : <p className="update-preview">{u.content.slice(0,120)}{u.content.length>120?"...":""}</p>}
+                {u.content.length>120 && <button className="btn-readmore" onClick={() => toggle(u.id)}>{expanded[u.id]?"Show less ↑":"Read more →"}</button>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+function ContactPage() {
+  const [form, setForm] = useState({name:"",email:"",phone:"",subject:"",message:""});
+  const [submitted, setSubmitted] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  const handleSubmit = () => {
+    if (!form.name||!form.message) { setToast("Please fill in your name and message."); return; }
+    setSubmitted(true);
+  };
+
+  return (
+    <div>
+      {toast && <Toast message={toast} onClose={() => setToast(null)}/>}
+      <div className="page-header">
+        <div className="page-header-inner">
+          <div className="section-label mb-8">Get In Touch</div>
+          <h1>Contact Us</h1>
+          <p>Have a question? Want to enroll? Reach out and we'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+      <section className="section">
+        <div className="contact-wrap">
+          <div style={{display:"flex",flexDirection:"column",gap:16}}>
+            <div className="section-label mb-8">Reach Us</div>
+            {[
+              {icon:"📞",label:"Phone",val:<a href={`tel:${CONFIG.phone}`}>{CONFIG.phone}</a>},
+              {icon:"📧",label:"Email",val:<a href={`mailto:${CONFIG.email}`}>{CONFIG.email}</a>},
+              {icon:"📍",label:"Location",val:CONFIG.location},
+              {icon:"💬",label:"WhatsApp",val:<a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer">Chat with us on WhatsApp →</a>},
+            ].map((item,i) => (
+              <div key={i} className="contact-block">
+                <div className="contact-icon">{item.icon}</div>
+                <div>
+                  <div className="contact-block-label">{item.label}</div>
+                  <div className="contact-block-val">{item.val}</div>
+                </div>
+              </div>
+            ))}
+            <div className="section-label" style={{marginTop:8,marginBottom:12}}>Follow Us</div>
+            <div style={{display:"flex",gap:12}}>
+              <a href={CONFIG.facebook} target="_blank" rel="noreferrer" className="social-btn">📘 Facebook</a>
+              <a href={CONFIG.youtube} target="_blank" rel="noreferrer" className="social-btn">▶️ YouTube</a>
+            </div>
+          </div>
+
+          <div className="form-card">
+            {submitted ? (
+              <div className="success-msg"><div style={{fontSize:"2rem",marginBottom:12}}>✅</div><strong>Message Sent!</strong><p style={{marginTop:8,color:"var(--brown)"}}>We'll get back to you within 24 hours.</p></div>
+            ) : (
+              <>
+                <h3 style={{fontFamily:"'Playfair Display',serif",fontSize:"1.3rem",marginBottom:24}}>Send Us a Message</h3>
+                <div style={{display:"flex",flexDirection:"column",gap:16}}>
+                  <div className="two-col">
+                    <div className="form-group">
+                      <label className="form-label">Full Name *</label>
+                      <input className="form-input" placeholder="Your name" value={form.name} onChange={e => setForm(f=>({...f,name:e.target.value}))}/>
+                    </div>
+                    <div className="form-group">
+                      <label className="form-label">Phone Number</label>
+                      <input className="form-input" placeholder="+880 ..." value={form.phone} onChange={e => setForm(f=>({...f,phone:e.target.value}))}/>
+                    </div>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Email Address</label>
+                    <input className="form-input" type="email" placeholder="your@email.com" value={form.email} onChange={e => setForm(f=>({...f,email:e.target.value}))}/>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Subject</label>
+                    <select className="form-select" value={form.subject} onChange={e => setForm(f=>({...f,subject:e.target.value}))}>
+                      <option value="">Select a topic...</option>
+                      <option>Course Enquiry</option>
+                      <option>Mock Test Booking</option>
+                      <option>Pricing & Fees</option>
+                      <option>General Question</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label className="form-label">Message *</label>
+                    <textarea className="form-textarea" style={{minHeight:140}} placeholder="How can we help you?" value={form.message} onChange={e => setForm(f=>({...f,message:e.target.value}))}/>
+                  </div>
+                  <button className="btn-submit" onClick={handleSubmit}>Send Message</button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ============================================================
+   APP ROOT
+   ============================================================ */
+function App() {
+  const [page, setPage] = useState("Home");
+  useEffect(() => { window.scrollTo({top:0,behavior:"smooth"}); }, [page]);
+
+  const render = () => {
+    switch(page) {
+      case "Home":       return <HomePage setPage={setPage}/>;
+      case "Courses":    return <CoursesPage setPage={setPage}/>;
+      case "Mock Tests": return <MockTestsPage/>;
+      case "Reviews":    return <ReviewsPage/>;
+      case "Updates":    return <UpdatesPage/>;
+      case "Contact":    return <ContactPage/>;
+      default:           return <HomePage setPage={setPage}/>;
+    }
+  };
+
+  return (
+    <>
+      <Nav page={page} setPage={setPage}/>
+      <div className="page">
+        {render()}
+        <Footer setPage={setPage}/>
+      </div>
+      <a href={`https://wa.me/${CONFIG.whatsapp}`} className="wa-btn" target="_blank" rel="noreferrer" title="Chat on WhatsApp">💬</a>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
